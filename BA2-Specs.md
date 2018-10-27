@@ -1,10 +1,10 @@
 ### Structure
-Name           |Type                       |Info
----------------|---------------------------|----
-Header         |[Header](#header)          |See [Header](#header) below
-File Records   |[File Record](#file-record)|See [File Record](#file-record) below
-Raw Data       |Blob                       |Raw file data
-Name Table     |[Name Table](#name-table)  |See [Name Table](#name-table) below
+Name                  |Type                       |Info
+----------------------|---------------------------|----
+Header                |[Header](#header)          |See [Header](#header) below
+[type] File Records   |[File Record](#file-record)|See [File Record](#file-record) below
+Raw Data              |Blob                       |Raw file data
+Name Table            |[Name Table](#name-table)  |See [Name Table](#name-table) below
 
 ### Header
 Name           |Type       |Info
@@ -15,7 +15,7 @@ type           |char[4]    |Values: **GNRL**, **DX10**, **GNMF**
 numFiles       |uint       |Number of files
 nameTableOffset|ulong      |Offset to name table
 
-### File Record
+### GNRL File Record
 Name           |Type       |Info
 ---------------|-----------|----
 nameHash       |uint       |crc32 hash. Unsure how this is used
