@@ -12,7 +12,7 @@
 
 ### Structure
 |Name             |Type                   |Required          |Info                                                                     |
-|-----------------|-----------------------|------------------|-------------------------------------------------------------------------|
+|-----------------|:---------------------:|:----------------:|-------------------------------------------------------------------------|
 |Magic/Version    |Int32                  |:heavy_check_mark:|0x00000100 (Version 100)                                                 |
 |Hash Table Offset|UInt32                 |:heavy_check_mark:|Offset to hash table start relative to end of header.                    |
 |File Count       |UInt32                 |:heavy_check_mark:|Number of files inside archive.                                          |
@@ -27,7 +27,7 @@
 File Records, Name Offsets, and Hashes must be in the same order. The first File Record is associated with the first Name Offset which is associated with the first Hash... and this continues for all other assets.
 
 |Section                                               |Required          |Ordering Scheme                                            |
-|------------------------------------------------------|------------------|-----------------------------------------------------------|
+|------------------------------------------------------|:----------------:|-----------------------------------------------------------|
 |File Record Table<br/>Name Offset Table<br/>Hash Table|:heavy_check_mark:|First four bytes of the hash, then last four bytes of the hash; all least to greatest.|
 |Raw Data                                              |:x:               |Alphanumerically (a-z) based on file name (including path).|
 
