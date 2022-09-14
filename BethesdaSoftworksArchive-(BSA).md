@@ -32,6 +32,7 @@
 ### Hashing Algorithm
 
 ### Notes
+* Although the 'Unkown' UInt16 in the BSA can be set to platform-specific values, that does not mean that those platforms _require_ that. For example, on PlayStation 3 the meshes BSA has 0x0000 for its 'Unknown' which matches with PC.
 
 # v100
 **Game(s): Morrowind**
