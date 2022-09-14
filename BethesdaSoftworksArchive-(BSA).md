@@ -7,6 +7,32 @@
 # v103
 **Game(s): Oblivion**
 
+### Structure
+|Name|Type|Required|Info|
+|---|:---:|:---:|---|
+|Magic|Int32|:heavy_check_mark:|0x00415342 ("BSA\0")|
+|Version|Int32|:heavy_check_mark:|103|
+|Folder Record Table Offset|UInt32|:heavy_check_mark:|Offset pointing to folder record table, usually equal to 36 (default header size).|
+|Archive Flags|UInt32|:heavy_check_mark:|See the Flags section.|
+|Folder Count|UInt32|:heavy_check_mark:|Number of folders inside archive (that contain files).|
+|File Count|UInt32|:heavy_check_mark:|Number of files inside archive.|
+|Total Folder Name Length|UInt32|:heavy_check_mark:|Total length of all folder names plus null terminators.|
+|Total File Name Length|UInt32|:heavy_check_mark:|Total length of all file names plus null terminators.|
+|Archive Content Flags|UInt16|:heavy_check_mark:|See the Flags section.|
+|Unknown|UInt16|:heavy_check_mark:|PC/XBox: 0x0000<br/>PS3: 0xCDCD|
+|Folder Record Table|Folder Record[Folder Count]|:heavy_check_mark:|Folder Record:<br/>> UInt64 - Folder Name Hash<br/>> UInt32 - Folder File Count<br/>> UInt32 - File Record Offset (+ Total File Name Length)|
+|File Record Table|File Record[Folder Count][Folder File Count]|:heavy_check_mark:|Byte - Folder Name Length (Plus Null Terminator)<br/>String - Folder Name<br/>Byte - Null Terminator<br/>_Above only included if Bit 1 of Archive Flags is set._<br/><br/>File Record:<br/>> UInt64 - File Name Hash<br/>> UInt32 - File Size (See Flags Section)<br/>> UInt32 - File Offset (Relative to Raw Data Start)|
+|Name Table|String[File Count]|:x:|_Only included if Bit 2 of Archive Flags is set._<br/><br/>Array of strings representing file names (null-terminated), just file names no folder paths.|
+|Data Record Table         |Data Record[File Count]     |:heavy_check_mark:|Data Record:<br/>> UInt32 - Uncompressed File Data Size (Only Exists if File is Compressed)<br/>> Byte[] - File Data|
+
+### Flags
+
+### Ordering
+
+### Hashing Algorithm
+
+### Notes
+
 # v100
 **Game(s): Morrowind**
 
