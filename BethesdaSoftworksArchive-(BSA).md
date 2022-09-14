@@ -29,6 +29,13 @@
 
 ### Ordering
 
+File Records and Names (from Name Table, if included) must be in the same order. The first File Record is associated with the first Name... and this continues for all other files.
+
+|Section|Required|Ordering Scheme|
+|---|:---:|---|
+|Folder Record Table|:heavy_check_mark:|Hash of folder name; least to greatest.|
+|File Record Table|:heavy_check_mark:|Hash of file name, only ordered within folder; least to greatest.|
+
 ### Hashing Algorithm
 
 ### Notes
