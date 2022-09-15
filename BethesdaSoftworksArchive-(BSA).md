@@ -21,7 +21,7 @@
 |Archive Content Flags|UInt16|:heavy_check_mark:|Types of files in archive, see the Flags section for more details.|
 |Unknown|UInt16|:heavy_check_mark:|PC: 0x0000<br/>XBox 360 (Sounds): 0x00F6<br/>XBox 360 (Textures): 0x96DE<br/>PS3: 0xCDCD|
 |Folder Record Table|Folder Record[Folder Count]|:heavy_check_mark:|Folder Record:<br/>> UInt64 - Folder Name Hash<br/>> UInt32 - Folder File Count<br/>> UInt32 - File Record Offset (+ Total File Name Length)|
-|File Record Table|File Record[Folder Count][Folder File Count]|:heavy_check_mark:|Byte - Folder Name Length (Plus Null Terminator)<br/>String - Folder Name<br/>Byte - Null Terminator<br/>_Above only included if Bit 1 of Archive Flags is set._<br/><br/>File Record:<br/>> UInt64 - File Name Hash<br/>> UInt32 - File Size (See Flags Section)<br/>> UInt32 - File Offset (Relative to Raw Data Start)|
+|File Record Table|File Record[Folder Count][Folder File Count]|:heavy_check_mark:|Byte - Folder Name Length (Plus Null Terminator)<br/>String - Folder Name<br/>Byte - Null Terminator<br/>_Above only included if Bit 1 of Archive Flags is set._<br/><br/>File Record:<br/>> UInt64 - File Name Hash (see Hashing Algorithm section)<br/>> UInt32 - File Size (See Flags Section)<br/>> UInt32 - File Offset (Relative to Raw Data Start)|
 |Name Table|String[File Count]|:x:|_Only included if Bit 2 of Archive Flags is set._<br/><br/>Array of strings representing file names (null-terminated), just file names no folder paths.|
 |Data Record Table         |Data Record[File Count]     |:heavy_check_mark:|Data Record:<br/>> UInt32 - Uncompressed File Data Size (Only Exists if File is Compressed)<br/>> Byte[] - File Data|
 
@@ -283,7 +283,7 @@ public static ulong GetHash(string name)
 |File Record Table|File Record[File Count]|:heavy_check_mark:|File Record:<br/>> UInt32 - File Size<br/>> UInt32 - File Offset (Relative to Raw Data Start)|
 |Name Offset Table|UInt32[File Count]     |:x:               |Array of offsets pointing to file names, relative to start of name table.|
 |Name Table       |String[File Count]     |:x:               |Array of strings representing file names.                                |
-|Hash Table       |UInt64[File Count]     |:heavy_check_mark:|Array of unsigned 64-bit integers representing hashed file names.        |
+|Hash Table       |UInt64[File Count]     |:heavy_check_mark:|Array of unsigned 64-bit integers representing hashed file names, see Hashing Algorithm section)|
 |Raw Data         |Byte[File Count][]     |:heavy_check_mark:|All file data stored.                                                    |
 
 ### Ordering
