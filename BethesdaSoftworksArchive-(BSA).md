@@ -283,7 +283,7 @@ public static ulong GetHash(string name)
 |File Record Table|File Record[File Count]|:heavy_check_mark:|File Record:<br/>> UInt32 - File Size<br/>> UInt32 - File Offset (Relative to Raw Data Start)|
 |Name Offset Table|UInt32[File Count]     |:x:               |Array of offsets pointing to file names, relative to start of name table.|
 |Name Table       |String[File Count]     |:x:               |Array of strings representing file names.                                |
-|Hash Table       |UInt64[File Count]     |:heavy_check_mark:|Array of unsigned 64-bit integers representing hashed file names, see Hashing Algorithm section)|
+|Hash Table       |UInt64[File Count]     |:heavy_check_mark:|Array of unsigned 64-bit integers representing hashed file names, see Hashing Algorithm section.|
 |Raw Data         |Byte[File Count][]     |:heavy_check_mark:|All file data stored.                                                    |
 
 ### Ordering
