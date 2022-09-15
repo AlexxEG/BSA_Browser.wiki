@@ -38,7 +38,7 @@
 |5    |0x10    |Unknown, set in official BSAs containing sounds (but not voices). Possibly instructs game to retain File names in memory.|
 |6    |0x20    |Unknown, unobserved in any official PC BSAs.|
 |7    |0x40    |Unkown (see Notes for BSA v103).|
-|8    |0x80    |Unknown, is checked for by game executable. Related to bInvalidateOlderFiles and bCheckRuntimeCollisions settings in Oblivion.ini file, and somehow related to Bit 3.|
+|8    |0x80    |Unknown, is checked for by game executable. Related to `bInvalidateOlderFiles` and `bCheckRuntimeCollisions` settings in 'Oblivion.ini' file, and somehow related to Bit 3.|
 |9    |0x100   |Unknown|
 |10   |0x200   |Unknown|
 |11   |0x400   |Unknown|
@@ -47,15 +47,15 @@
 
 |Bit  |Position|Description|
 |:---:|:------:|---|
-|1    |0x1     |Meshes (".nif")|
-|2    |0x2     |Textures (".dds")|
-|3    |0x4     |Menus (".xml")|
-|4    |0x8     |Sounds (".wav")|
-|5    |0x10    |Voices (".mp3")|
-|6    |0x20    |Text/Shaders (".bat", ".html", ".scc", ".txt")|
-|7    |0x40    |Trees (".spt", ".stg")
-|8    |0x80    |Fonts (".fnt", ".tex")|
-|9    |0x100   |Miscellaneous (".ctl", etc.)|
+|1    |0x1     |Meshes (`.nif`)|
+|2    |0x2     |Textures (`.dds`)|
+|3    |0x4     |Menus (`.xml`)|
+|4    |0x8     |Sounds (`.wav`)|
+|5    |0x10    |Voices (`.mp3`)|
+|6    |0x20    |Text/Shaders (`.bat`, `.html`, `.scc`, `.txt`)|
+|7    |0x40    |Trees (`.spt`, `.stg`)
+|8    |0x80    |Fonts (`.fnt`, `.tex`)|
+|9    |0x100   |Miscellaneous (`.ctl`, `etc.`)|
 
 ### Ordering
 
