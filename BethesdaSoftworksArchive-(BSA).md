@@ -43,7 +43,7 @@
 |10¹  |0x200   |Unknown|
 |11¹  |0x400   |Unknown|
 
-¹ Set in all official PC BSA archives.
+¹ Set in all official PC BSA archives.  
 ² No effect on file structure, most likely instructions for game.
 
 #### Archive Content Flags
