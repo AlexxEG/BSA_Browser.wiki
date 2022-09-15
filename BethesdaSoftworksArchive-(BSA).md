@@ -103,6 +103,77 @@ public static ulong GetHash(string name, bool isFolder)
 }
 ```
 
+#### XBox 360
+
+Courtesy of [SockNastre](https://github.com/SockNastre) heavily based on [UESP Wiki](https://en.uesp.net/wiki/Oblivion_Mod:Hash_Calculation#C.23).
+```csharp
+using System;
+using System.IO;
+
+...
+
+public static ulong GetHash(string name, bool isFolder)
+{
+    name = name.Replace('/', '\\').ToLowerInvariant();
+
+    string extension = string.Empty;
+    if (!isFolder)
+    {
+        extension = Path.GetExtension(name);
+        name = Path.ChangeExtension(name, null);
+    }
+
+    var hashBytes = new byte[]
+    {
+            (byte)(name.Length == 0 ? 0x00 : name[name.Length - 1]),
+            (byte)(name.Length < 3 ? 0x00 : name[name.Length - 2]),
+            (byte)name.Length,
+            (byte)(name.Length == 0 ? 0x00 : name[0])
+    };
+
+    uint hash1 = BitConverter.ToUInt32(hashBytes, 0);
+
+    switch (extension)
+    {
+        case ".kf":
+            hash1 |= 0x80;
+            break;
+
+        case ".nif":
+            hash1 |= 0x8000;
+            break;
+
+        case ".dds":
+            hash1 |= 0x8080;
+            break;
+
+        case ".wav":
+            hash1 |= 0x80000000;
+            break;
+    }
+
+    uint hash2 = 0;
+    for (int i = 1; i < name.Length - 2; i++)
+    {
+        hash2 = hash2 * 0x1003F + (byte)name[i];
+    }
+
+    uint hash3 = 0;
+    for (int i = 0; i < extension.Length; i++)
+    {
+        hash3 = hash3 * 0x1003F + (byte)extension[i];
+    }
+
+    // Reversing byte order of hash2 and hash3 combined
+    uint hashSecondPart = hash2 + hash3;
+    hashSecondPart = (hashSecondPart & 0x000000FFU) << 24 |
+                     (hashSecondPart & 0x0000FF00U) << 8  |
+                     (hashSecondPart & 0x00FF0000U) >> 8  |
+                     (hashSecondPart & 0xFF000000U) >> 24;
+
+    return (((ulong)(hashSecondPart)) << 32) + hash1;
+}
+```
 #### PS3
 
 _Only used for PS3 DirectDraw Surface (DDS) textures, all other assets use PC hashing algorithm._
