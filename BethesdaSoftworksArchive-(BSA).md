@@ -105,7 +105,7 @@ public static ulong GetHash(string name, bool isFolder)
 
 #### XBox 360
 
-Courtesy of [SockNastre](https://github.com/SockNastre) heavily based on [UESP Wiki](https://en.uesp.net/wiki/Oblivion_Mod:Hash_Calculation#C.23).
+Courtesy of [SockNastre](https://github.com/SockNastre), heavily based on [UESP Wiki](https://en.uesp.net/wiki/Oblivion_Mod:Hash_Calculation#C.23).
 ```csharp
 using System;
 using System.IO;
