@@ -38,6 +38,129 @@ File Records and Names (from Name Table, if included) must be in the same order.
 
 ### Hashing Algorithm
 
+#### PC
+
+Courtesy of [UESP Wiki](https://en.uesp.net/wiki/Oblivion_Mod:Hash_Calculation#C.23), based on [Oblivion Mod Manager](https://www.nexusmods.com/oblivion/mods/2097) by [Timeslip](https://www.nexusmods.com/oblivion/users/66715).
+```csharp
+using System;
+using System.IO;
+
+...
+
+public static ulong GetHash(string name, bool isFolder)
+{
+    name = name.Replace('/', '\\').ToLowerInvariant();
+
+    string extension = string.Empty;
+    if (!isFolder)
+    {
+        extension = Path.GetExtension(name);
+        name = Path.ChangeExtension(name, null);
+    }
+
+    var hashBytes = new byte[]
+    {
+            (byte)(name.Length == 0 ? 0x00 : name[name.Length - 1]),
+            (byte)(name.Length < 3 ? 0x00 : name[name.Length - 2]),
+            (byte)name.Length,
+            (byte)(name.Length == 0 ? 0x00 : name[0])
+    };
+
+    uint hash1 = BitConverter.ToUInt32(hashBytes, 0);
+
+    switch (extension)
+    {
+        case ".kf":
+            hash1 |= 0x80;
+            break;
+
+        case ".nif":
+            hash1 |= 0x8000;
+            break;
+
+        case ".dds":
+            hash1 |= 0x8080;
+            break;
+
+        case ".wav":
+            hash1 |= 0x80000000;
+            break;
+    }
+
+    uint hash2 = 0;
+    for (int i = 1; i < name.Length - 2; i++)
+    {
+        hash2 = hash2 * 0x1003F + (byte)name[i];
+    }
+
+    uint hash3 = 0;
+    for (int i = 0; i < extension.Length; i++)
+    {
+        hash3 = hash3 * 0x1003F + (byte)extension[i];
+    }
+
+    return (((ulong)(hash2 + hash3)) << 32) + hash1;
+}
+```
+
+#### PS3
+
+_Only used for PS3 DirectDraw Surface (DDS) textures, all other assets use PC hashing algorithm._
+
+Courtesy of [SockNastre](https://github.com/SockNastre) from [BethesdaSoftworksArchive OblivionPS3](https://github.com/SockNastre/BethesdaSoftworksArchive-OblivionPS3/blob/master/ArchiveInterop/OblivionBSAHash.cs#L11), based on [UESP Wiki](https://en.uesp.net/wiki/Oblivion_Mod:Hash_Calculation#C.23).
+```csharp
+using System;
+using System.IO;
+
+...
+
+public static ulong GetHash(string name)
+{
+    name = Path.ChangeExtension(name, null).ToLowerInvariant();
+    string extension = Path.GetExtension(name).ToLowerInvariant();
+    var lastChar = (byte)(name.Length == 0 ? 0x00 : name[name.Length - 1]); // Last character of "name" string
+
+    var hashBytes = new byte[]
+    {
+        lastChar,
+        lastChar,
+        (byte)name.Length,
+        (byte)(name.Length == 0 ? 0x00 : name[0])
+    };
+
+    // Extra handling if second-to-last character is underscore
+    if (name.Length > 2 && name[name.Length - 2].Equals('_'))
+    {
+        name = name.Remove(name.Length - 2); // "_X" must be removed from the filename
+        hashBytes[2] -= 2; // Reduces name length byte by 2
+
+        hashBytes[1] = (byte)(name.Length == 0 ? 0x00 : name[name.Length - 1]);
+        hashBytes[0] ^= 0x80;
+    }
+    else
+    {
+        hashBytes[0] = 0x80;
+    }
+
+    hashBytes[1] ^= 0x80;
+    uint hash1 = BitConverter.ToUInt32(hashBytes, 0);
+
+    uint hash2 = 0;
+    for (int i = 1; i < name.Length - 1; i++)
+    {
+        hash2 = hash2 * 0x1003F + (byte)name[i];
+    }
+
+    uint hash3 = 0;
+    for (int i = 0; i < ext.Length; i++)
+    {
+        hash3 = hash3 * 0x1003F + (byte)ext[i];
+    }
+
+    return (((ulong)(hash2 + hash3)) << 32) + hash1;
+}
+```
+
 ### Notes
 * Although the 'Unkown' UInt16 in the BSA can be set to platform-specific values, that does not mean that those platforms _require_ that. For example, on PlayStation 3 the meshes BSA has 0x0000 for its 'Unknown' which matches with PC.
 
