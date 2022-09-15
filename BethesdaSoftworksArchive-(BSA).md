@@ -235,6 +235,7 @@ public static ulong GetHash(string name)
 
 ### Notes
 * Although the 'Unkown' UInt16 in the BSA can be set to platform-specific values, that does not mean that those platforms _require_ that. For example, on PlayStation 3 the meshes BSA has 0x0000 for its 'Unknown' which matches with PC.
+* Adding on to the last note, just because a BSA is on XBox 360 or PS3 does not _necessarily_ mean it requires XBox 360 or PS3-specific hashing algorithms or structure values; sometimes PC hashing algorithms or structures are used as well, but there is generally a pattern for this (which is documented to the best of our capabilities). You will never see an XBox 360 hashing algorithm or structure value being used on PS3, and vice-versa.
 
 # v100
 **Game(s): Morrowind**
