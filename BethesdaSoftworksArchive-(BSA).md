@@ -13,12 +13,12 @@
 |Magic|Int32|:heavy_check_mark:|0x00415342 ("BSA\0")|
 |Version|Int32|:heavy_check_mark:|103|
 |Folder Record Table Offset|UInt32|:heavy_check_mark:|Offset pointing to folder record table, usually equal to 36 (default header size).|
-|Archive Flags|UInt32|:heavy_check_mark:|See the Flags section.|
+|Archive Flags|UInt32|:heavy_check_mark:|How archive is structures or Oblivion should read data, see the Flags section for more details.|
 |Folder Count|UInt32|:heavy_check_mark:|Number of folders inside archive (that contain files).|
 |File Count|UInt32|:heavy_check_mark:|Number of files inside archive.|
 |Total Folder Name Length|UInt32|:heavy_check_mark:|Total length of all folder names plus null terminators.|
 |Total File Name Length|UInt32|:heavy_check_mark:|Total length of all file names plus null terminators.|
-|Archive Content Flags|UInt16|:heavy_check_mark:|See the Flags section.|
+|Archive Content Flags|UInt16|:heavy_check_mark:|Types of files in archive, see the Flags section for more details.|
 |Unknown|UInt16|:heavy_check_mark:|PC: 0x0000<br/>XBox 360 (Sounds): 0x00F6<br/>XBox 360 (Textures): 0x96DE<br/>PS3: 0xCDCD|
 |Folder Record Table|Folder Record[Folder Count]|:heavy_check_mark:|Folder Record:<br/>> UInt64 - Folder Name Hash<br/>> UInt32 - Folder File Count<br/>> UInt32 - File Record Offset (+ Total File Name Length)|
 |File Record Table|File Record[Folder Count][Folder File Count]|:heavy_check_mark:|Byte - Folder Name Length (Plus Null Terminator)<br/>String - Folder Name<br/>Byte - Null Terminator<br/>_Above only included if Bit 1 of Archive Flags is set._<br/><br/>File Record:<br/>> UInt64 - File Name Hash<br/>> UInt32 - File Size (See Flags Section)<br/>> UInt32 - File Offset (Relative to Raw Data Start)|
