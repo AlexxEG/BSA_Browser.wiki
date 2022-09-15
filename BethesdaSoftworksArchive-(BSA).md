@@ -31,17 +31,20 @@
 
 |Bit  |Position|Description|
 |:---:|:------:|---|
-|1    |0x1     |Folder names are present, before Folder File Record Table. (Game may not load without this set.)|
-|2    |0x2     |File names are present, as a Name Table. (Game may not load without this set.)|
+|1¹   |0x1     |Folder names are present, before Folder File Record Table. (Game may not load without this set.)|
+|2¹   |0x2     |File names are present, as a Name Table. (Game may not load without this set.)|
 |3    |0x4     |Files are compressed by default.|
-|4    |0x8     |Unknown, is checked for by game executable. Possibly instructs game to retain Folder names in memory.|
-|5    |0x10    |Unknown, set in official BSAs containing sounds (but not voices). Possibly instructs game to retain File names in memory.|
+|4²   |0x8     |Unknown, is checked for by game executable. Possibly instructs game to retain Folder names in memory.|
+|5²   |0x10    |Unknown, set in official BSAs containing sounds (but not voices). Possibly instructs game to retain File names in memory.|
 |6    |0x20    |Unknown, unobserved in any official PC BSAs.|
 |7    |0x40    |Unkown (see Notes)|
-|8    |0x80    |Unknown, is checked for by game executable. Related to `bInvalidateOlderFiles` and `bCheckRuntimeCollisions` settings in 'Oblivion.ini' file, and somehow related to Bit 3.|
-|9    |0x100   |Unknown|
-|10   |0x200   |Unknown|
-|11   |0x400   |Unknown|
+|8²   |0x80    |Unknown, is checked for by game executable. Related to `bInvalidateOlderFiles` and `bCheckRuntimeCollisions` settings in 'Oblivion.ini' file, and somehow related to Bit 3.|
+|9¹   |0x100   |Unknown|
+|10¹  |0x200   |Unknown|
+|11¹  |0x400   |Unknown|
+
+¹ Set in all official PC BSA archives.
+² No effect on file structure, most likely instructions for game.
 
 #### Archive Content Flags
 
