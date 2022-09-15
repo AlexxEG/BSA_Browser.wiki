@@ -57,8 +57,6 @@
 |8    |0x80    |Fonts (".fnt", ".tex")|
 |9    |0x100   |Miscellaneous (".ctl", etc.)|
 
-#### Archive Content Flags
-
 ### Ordering
 
 File Records and Names (from Name Table, if included) must be in the same order. The first File Record is associated with the first Name... and this continues for all other files.
