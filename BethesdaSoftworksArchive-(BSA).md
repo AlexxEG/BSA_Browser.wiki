@@ -37,7 +37,7 @@
 |4    |0x8     |Unknown, is checked for by game executable. Possibly instructs game to retain Folder names in memory.|
 |5    |0x10    |Unknown, set in official BSAs containing sounds (but not voices). Possibly instructs game to retain File names in memory.|
 |6    |0x20    |Unknown, unobserved in any official PC BSAs.|
-|7    |0x40    |Unkown (see Notes for BSA v103).|
+|7    |0x40    |Unkown (see Notes)|
 |8    |0x80    |Unknown, is checked for by game executable. Related to `bInvalidateOlderFiles` and `bCheckRuntimeCollisions` settings in 'Oblivion.ini' file, and somehow related to Bit 3.|
 |9    |0x100   |Unknown|
 |10   |0x200   |Unknown|
