@@ -165,6 +165,7 @@ public static ulong GetHash(string name, bool isFolder)
     }
 
     // Reversing byte order of hash2 and hash3 combined
+    // https://stackoverflow.com/a/18145923
     uint hashSecondPart = hash2 + hash3;
     hashSecondPart = (hashSecondPart & 0x000000FFU) << 24 |
                      (hashSecondPart & 0x0000FF00U) << 8  |
