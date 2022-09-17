@@ -282,6 +282,7 @@ public static ulong GetHash(string name)
 * Although the 'Unkown' UInt16 in the BSA can be set to platform-specific values, that does not mean that those platforms _require_ that. For example, on PS3 the meshes BSA has 0x0000 for its 'Unknown' which matches with PC.
 * Adding on to the last note, just because a BSA is on XBox 360 or PS3 does not _necessarily_ mean it requires XBox 360 or PS3-specific hashing algorithms or structure values; sometimes PC hashing algorithms or structures are used as well, but there is generally a pattern for this (which is documented to the best of our capabilities). You will never see an XBox 360 hashing algorithm or structure value being used on PS3, and vice-versa. **Safest bet is to always use platform-specific hashing algorithms or structure values unless indicated not to by some pattern.**
 * XBox 360 (maybe) and PS3 require their hashing algorithms to be used when required for file/folder names, otherwise folders/files may just not load since the game cannot find them by the hash it is expecting. On XBox 360 it seems one just uses the provided hashing algorithm on all file/folder names. On PS3 it seems only DDS (texture files) use the PS3-specific hashing algorithm, while all other files use the PC hashing algorithm on PS3.
+* First unknown structure could be another type of flag structure.
 
 # v100
 **Game(s): Morrowind**
