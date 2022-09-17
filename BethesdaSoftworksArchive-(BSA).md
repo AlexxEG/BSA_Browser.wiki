@@ -1,8 +1,5 @@
-# v105
-**Game(s): Skyrim Special Edition**
-
-# v104
-**Game(s): Fallout 3, Fallout New Vegas, Skyrim Legendary Edition**
+# v104/v105
+**Game(s): Fallout 3 (v104), Fallout New Vegas (v104), Skyrim Legendary Edition (v104), Skyrim Special Edition (v105)**
 
 # v103
 **Game(s): Oblivion**
