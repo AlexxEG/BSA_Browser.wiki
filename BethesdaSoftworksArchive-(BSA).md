@@ -1,6 +1,20 @@
 # v104/v105
 **Game(s): Fallout 3 (v104), Fallout New Vegas (v104), Skyrim Legendary Edition (v104), Skyrim Special Edition (v105)**
 
+### Structure
+
+### Flags
+
+#### Archive Flags
+
+#### Archive Content Flags
+
+### Ordering
+
+### Hashing Algorithm
+
+### Notes
+
 # v103
 **Game(s): Oblivion**
 
