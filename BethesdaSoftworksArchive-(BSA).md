@@ -268,9 +268,9 @@ public static ulong GetHash(string name)
     }
 
     uint hash3 = 0;
-    for (int i = 0; i < ext.Length; i++)
+    for (int i = 0; i < extension.Length; i++)
     {
-        hash3 = hash3 * 0x1003F + (byte)ext[i];
+        hash3 = hash3 * 0x1003F + (byte)extension[i];
     }
 
     return (((ulong)(hash2 + hash3)) << 32) + hash1;
