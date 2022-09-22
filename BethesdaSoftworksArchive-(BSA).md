@@ -30,7 +30,7 @@
 |Total Folder Name Length|UInt32|:heavy_check_mark:|Total length of all folder names plus null terminators.|
 |Total File Name Length|UInt32|:heavy_check_mark:|Total length of all file names plus null terminators.|
 |Archive Content Flags|UInt16|:heavy_check_mark:|Types of files in archive, see the Flags section for more details.|
-|Unknown|UInt16|:heavy_check_mark:|PC: 0x0000<br/>XBox 360 (Sounds): 0x00F6<br/>XBox 360 (Textures): 0x96DE<br/>PS3: 0xCDCD|
+|Unknown|UInt16|:heavy_check_mark:|PC: 0x0000<br/><br/>PC (Shivering Isles Meshes): 0x1150<br/>PC (Voices 2): 0x3A8D<br/>XBox 360 (Sounds): 0x00F6<br/>XBox 360 (Textures): 0x96DE<br/>PS3: 0xCDCD|
 |Folder Record Table|Folder Record[Folder Count]|:heavy_check_mark:|Folder Record:<br/>> UInt64 - Folder Name Hash<br/>> UInt32 - Folder File Count<br/>> UInt32 - File Record Offset (+ Total File Name Length)|
 |File Record Table|File Record[Folder Count][Folder File Count]|:heavy_check_mark:|Byte - Folder Name Length (Plus Null Terminator)<br/>String - Folder Name<br/>Byte - Null Terminator<br/>_Above only included if Bit 1 of Archive Flags is set._<br/><br/>File Record:<br/>> UInt64 - File Name Hash (see Hashing Algorithm section)<br/>> UInt32 - File Size (See Flags Section)<br/>> UInt32 - File Offset (Relative to Raw Data Start)|
 |Name Table|String[File Count]|:x:|_Only included if Bit 2 of Archive Flags is set._<br/><br/>Array of strings representing file names (null-terminated), just file names no folder paths.|
